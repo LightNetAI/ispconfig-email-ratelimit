@@ -273,6 +273,7 @@ if($action === 'install' || $action === 'enable') {
 	echo "     'Ratelimit incoming' and set the limits (they are inline in the tab).\n";
 	echo "  3. Mail > Domain / Mail > Email Mailbox: optional per-domain / per-mailbox limits.\n";
 	echo "  4. Mail > Ratelimit: optional limits for external addresses or domains.\n";
-	echo "  5. Watch it work: redis-cli --scan --pattern 'erl:*'\n";
+	echo "  5. See who hit a limit: php install/report.php\n";
+	echo "  6. Watch it work: redis-cli --scan --pattern 'erl:*'\n";
 	echo "                    tail -f /var/log/rspamd/rspamd.log | grep erl\n\n";
 }

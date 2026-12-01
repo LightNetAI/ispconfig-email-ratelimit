@@ -207,6 +207,26 @@ It also works when the extension directory is half-extracted: if
 deploys. `--no-db` and `--no-reload` skip the last two steps. Exit code is `0`
 only when everything succeeded, and it is safe to run twice.
 
+## Seeing who hit a limit
+
+```bash
+php install/report.php            # configuration, last 20 hits, live counters
+php install/report.php --hits 100 # more history
+```
+
+or straight from the sources:
+
+* `grep 'erl DEFER' /var/log/rspamd/rspamd.log | tail -20` — one line per soft
+  reject, with the counter and the limit that was hit.
+* `redis-cli --scan --pattern 'erl:*'` then `redis-cli GET <key>` — messages
+  counted in the current window. The window number is part of the key, so a new
+  window starts empty; the TTL is only cleanup.
+* `tail -f /var/log/rspamd/rspamd.log | grep erl` — watch hits live.
+
+Only accepted mail is counted, so the message that trips the limit is not added
+and the log shows the same number on both sides of the slash (`2/2`). The
+`erl DEFER` lines age out with the rspamd log rotation.
+
 ## Troubleshooting
 
 | Symptom | Check |
